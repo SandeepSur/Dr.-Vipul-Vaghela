@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Vipul Vaghela - Cardiothoracic Surgeon</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #E8EDF5;
+            --primary-navy: #1A3A6B;
+            --accent-blue: #1565C0;
+            --text-heading: #0D1B2A;
+            --text-body: #4A5568;
+            --white: #FFFFFF;
+            --radius-card: 12px;
+            --shadow-card: 0 4px 20px rgba(0,0,0,0.08);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-body);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1300px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 0 60px;
+        }
+
+        h1, h2, h3, h4, .heading-text {
+            color: var(--text-heading);
+            font-weight: 700;
+        }
+
+        p {
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: 16px;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary-navy);
+            color: var(--primary-navy);
+            padding: 10px 24px;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-navy);
+            color: var(--white);
+        }
+
+        .btn-solid {
+            background: var(--accent-blue);
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(21, 101, 192, 0.3);
+        }
+
+        .btn-solid:hover {
+            background: #0d47a1;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(21, 101, 192, 0.4);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .btn-outline-round {
+            background: transparent;
+            border: 1px solid var(--text-body);
+            color: var(--text-heading);
+            padding: 14px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .btn-outline-round:hover {
+            border-color: var(--primary-navy);
+            color: var(--primary-navy);
+        }
+
+        .hero-kicker {
+            color: var(--accent-blue);
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 16px;
+        }
+
+        /* Navbar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 0;
+            position: relative;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--primary-navy);
+            text-decoration: none;
+        }
+
+        .logo i {
+            color: var(--accent-blue);
+            font-size: 28px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-heading);
+            font-weight: 600;
+            font-size: 15px;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-blue);
+        }
+
+        /* Social Sidebar */
+        .social-sidebar {
+            position: absolute;
+            left: -40px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 24px;
+            z-index: 100;
+        }
+        .social-sidebar a {
+            color: var(--primary-navy);
+            font-size: 16px;
+            text-decoration: none;
+            transition: var(--transition);
+            opacity: 0.7;
+        }
+        .social-sidebar a:hover {
+            opacity: 1;
+            color: var(--accent-blue);
+        }
+        .social-line {
+            width: 2px;
+            height: 60px;
+            background-color: var(--primary-navy);
+            opacity: 0.3;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 60px 0 100px;
+            position: relative;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .hero-text {
+            flex: 1;
+            max-width: 550px;
+            z-index: 2;
+        }
+
+        .hero-text h1 {
+            font-size: 46px;
+            line-height: 1.2;
+            margin-bottom: 24px;
+        }
+
+        .hero-text h1 .line-1 {
+            color: var(--text-heading);
+            display: block;
+        }
+
+        .hero-text h1 .line-2 {
+            font-size: 60px;
+            color: var(--primary-navy);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-top: 8px;
+        }
+
+        .hero-text h1 .line-2 i {
+            color: var(--accent-blue);
+            font-size: 50px;
+        }
+
+        .hero-text p {
+            font-size: 18px;
+            color: var(--text-body);
+            margin-bottom: 40px;
+            max-width: 600px;
+            line-height: 1.7;
+        }
+
+        .hero-text {
+            flex: 1.2;
+            max-width: 650px;
+            z-index: 2;
+        }
+
+        .hero-image-wrapper {
+            flex: 1;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            min-height: 600px;
+            z-index: 2;
+        }
+
+        .hero-image-wrapper img {
+            width: 420px;
+            max-width: 100%;
+            height: 520px;
+            position: relative;
+            z-index: 5;
+            object-fit: cover;
+            max-height: 650px;
+            border-radius: 30px;
+            overflow: hidden;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .hero-backdrop-circle {
+            position: absolute;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(220,228,240,0.5) 100%);
+            border-radius: 50%;
+            top: 10%;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1;
+            border: 1px solid rgba(255,255,255,0.8);
+            box-shadow: inset 0px 0px 50px rgba(255,255,255,0.5);
+        }
+
+        /* Floating Widgets */
+        .widget {
+            position: absolute;
+            background: var(--white);
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-card);
+            padding: 16px 20px;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .widget-doctor {
+            top: 15%;
+            right: -10%;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 24px;
+        }
+        .widget-doctor img {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .widget-doctor .info h4 { font-size: 14px; margin-bottom: 2px; }
+        .widget-doctor .info p { font-size: 11px; color: var(--accent-blue); margin-bottom: 4px; font-weight: 700; }
+        .widget-doctor .btn-small { background: var(--accent-blue); color: #fff; padding: 6px 16px; border-radius: 4px; font-size: 11px; font-weight: bold; border: none; text-decoration: none; display: inline-block;}
+        .widget-doctor .stars { color: #F59E0B; font-size: 10px; margin-bottom: 6px; }
+
+        .widget-chart {
+            bottom: 10%;
+            left: -10%;
+            padding: 24px;
+        }
+        .widget-chart .title { font-size: 15px; font-weight: bold; color: var(--text-body); margin-bottom: 8px; }
+        .widget-chart .views { font-size: 26px; font-weight: 800; color: var(--accent-blue); margin-bottom: 0px; }
+        .bar-chart { display: flex; gap: 8px; align-items: flex-end; height: 40px; }
+        .bar-chart .bar { width: 4px; background: var(--primary-navy); border-radius: 4px; animation: grow 2s ease-out forwards; }
+        @keyframes grow { from { height: 0; } }
+
+        .widget-icon-small {
+            position: absolute;
+            background: var(--white);
+            border-radius: 50%;
+            box-shadow: var(--shadow-card);
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: float 5s ease-in-out infinite reverse;
+            z-index: 10;
+        }
+
+        /* Avatar group */
+        .avatar-group {
+            display: flex;
+            align-items: center;
+        }
+        
+        .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 2px solid var(--white);
+            margin-left: -12px;
+            background: #ccc;
+            object-fit: cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: #fff;
+            font-weight: bold;
+        }
+        .avatar-group .avatar:first-child { margin-left: 0; }
+        
+        .avatar.a1 { background: #FFB74D; }
+        .avatar.a2 { background: #4DB6AC; }
+        .avatar.a3 { background: #BA68C8; }
+        .avatar.a4 { background: #64B5F6; }
+        .avatar.a5 { background: #E57373; }
+        
+        .widget-patients .stats {
+            display: flex;
+            flex-direction: column;
+        }
+        .widget-patients .number { font-weight: 800; color: var(--text-heading); font-size: 24px; }
+        .widget-patients .label { font-size: 13px; color: var(--text-body); }
+
+        /* Calendar Widget */
+        .calendar-header { font-weight: 700; color: var(--text-heading); font-size: 15px; margin-bottom: 4px; }
+        .calendar-days { display: flex; gap: 10px; }
+        .cal-day { display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; color: #718096; }
+        .cal-date { font-size: 15px; font-weight: 700; color: var(--text-heading); width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 8px; }
+        .cal-day.active .cal-date { background: var(--accent-blue); color: var(--white); }
+
+        /* Decorative Elements */
+        .decor { position: absolute; z-index: 1; color: var(--accent-blue); opacity: 0.8; }
+        .t1 { top: 10%; left: 30%; transform: rotate(45deg); font-size: 16px; }
+        .t2 { bottom: 20%; left: 10%; transform: rotate(-30deg); font-size: 24px; }
+        .p1 { bottom: 15%; right: 40%; font-size: 14px; color: var(--text-body); opacity: 0.5; }
+        .p2 { top: 20%; right: 20%; font-size: 12px; }
+        
+        /* Section 2 - About */
+        .about-section {
+            padding: 120px 0;
+            position: relative;
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 80px;
+        }
+
+        .about-image-col {
+            flex: 1;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 500px;
+        }
+
+        @keyframes morph {
+            0% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+            50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+            100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+        }
+
+        .about-image-wrapper {
+            position: relative;
+            width: 420px;
+            height: 420px;
+            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+            animation: morph 8s ease-in-out infinite;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2;
+            background: #dce4f0;
+            border: 8px solid var(--white);
+            box-shadow: var(--shadow-card);
+        }
+
+        .about-halo {
+            position: absolute;
+            width: 550px;
+            height: 550px;
+            border: 2px dashed rgba(21, 101, 192, 0.2);
+            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+            animation: morph 12s ease-in-out infinite reverse;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+        }
+        .about-halo::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 700px;
+            height: 700px;
+            border: 1px solid rgba(26, 58, 107, 0.05);
+            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+            animation: morph 15s ease-in-out infinite;
+        }
+
+        .about-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            z-index: 5;
+            object-fit: cover;
+        }
+
+        .about-text-col {
+            flex: 1.2;
+            padding-left: 60px;
+        }
+
+        .about-text-col h2 {
+            font-size: 46px;
+            color: var(--primary-navy);
+            margin-bottom: 28px;
+            font-weight: 800;
+        }
+
+        .about-text-col p {
+            color: var(--text-body);
+            font-size: 17px;
+            margin-bottom: 24px;
+            line-height: 1.8;
+        }
+
+        .about-text-col .btn {
+            margin-top: 20px;
+        }
+
+        /* Widgets for About Section */
+        .widget-exp {
+            position: absolute;
+            bottom: 20px;
+            left: -20px;
+            background: var(--accent-blue);
+            color: var(--white);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 10px 30px rgba(21, 101, 192, 0.3);
+            z-index: 10;
+            text-align: left;
+            width: 140px;
+            animation: float 5s ease-in-out infinite;
+        }
+
+        .widget-exp .num {
+            font-size: 56px;
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+        .widget-exp .text {
+            font-size: 15px;
+            font-weight: 500;
+            opacity: 0.9;
+            line-height: 1.3;
+        }
+
+        .widget-reviews {
+            position: absolute;
+            top: 60px;
+            right: -40px;
+            z-index: 10;
+            animation: float 7s ease-in-out infinite;
+            padding: 16px 20px;
+        }
+
+        .stars { color: #F59E0B; font-size: 14px; margin-bottom: 6px; }
+        .reviews-title { font-size: 13px; font-weight: 700; color: var(--text-heading); margin-bottom: 12px; }
+        
+        .badge { background: var(--accent-blue); color: var(--white); font-size: 11px; font-weight: 700; padding: 6px 10px; border-radius: 20px; margin-left: -5px; display: inline-flex; align-items: center; z-index: 5; position: relative;}
+
+        .widget-heart {
+            position: absolute;
+            top: 80px;
+            left: 10px;
+            padding: 16px;
+            border-radius: 16px;
+            z-index: 10;
+            animation: float 4s ease-in-out infinite;
+        }
+        .widget-heart i { color: var(--accent-blue); font-size: 24px; }
+
+        /* Section 3 - Services */
+        .services-section {
+            padding: 100px 0;
+            background: var(--white);
+            text-align: center;
+            position: relative;
+        }
+        .services-header {
+            margin-bottom: 60px;
+        }
+        .services-kicker {
+            color: var(--accent-blue);
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 12px;
+        }
+        .services-title {
+            font-size: 36px;
+            color: var(--text-heading);
+            font-weight: 800;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        
+        .service-card {
+            padding: 50px 30px;
+            border-radius: 20px;
+            text-align: center;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            text-decoration: none;
+            color: var(--text-body);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-card);
+        }
+
+        .service-icon {
+            font-size: 50px;
+            margin-bottom: 24px;
+            color: var(--text-heading);
+            opacity: 0.8;
+            transition: var(--transition);
+        }
+        
+        .service-card:hover .service-icon {
+            transform: scale(1.1);
+        }
+
+        .service-card h3 {
+            font-size: 20px;
+            margin-bottom: 16px;
+            color: var(--text-heading);
+        }
+
+        .service-card p {
+            font-size: 14px;
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+
+        .service-read-more {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-heading);
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            opacity: 0.8;
+            transition: var(--transition);
+        }
+        
+        .service-card:hover .service-read-more {
+            opacity: 1;
+            color: var(--accent-blue);
+        }
+
+        /* Pastel Colors */
+        .sc-1 { background-color: #F3E5DF; } /* Soft Peach/Red */
+        .sc-1 .service-icon { color: #D84339; }
+        .sc-2 { background-color: #E6EAF3; } /* Soft Blue */
+        .sc-2 .service-icon { color: #1565C0; }
+        .sc-3 { background-color: #E8F0E5; } /* Soft Green */
+        .sc-3 .service-icon { color: #4CAF50; }
+        .sc-4 { background-color: #EAE2F3; } /* Soft Purple */
+        .sc-4 .service-icon { color: #8E24AA; }
+        .sc-5 { background-color: #F8F1E5; } /* Soft Yellow */
+        .sc-5 .service-icon { color: #F57C00; }
+        .sc-6 { background-color: #E3F1F1; } /* Soft Teal */
+        .sc-6 .service-icon { color: #00838F; }
+
+        /* Section 4 - Experience */
+        .experience-section {
+            padding: 100px 0;
+            background: #EAECEF; /* light grey background */
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .experience-header {
+            margin-bottom: 60px;
+        }
+        .experience-title {
+            font-size: 36px;
+            color: var(--text-heading);
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+        .experience-subtitle {
+            font-size: 14px;
+            color: var(--text-body);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .experience-diagram {
+            position: relative;
+            width: 100%;
+            max-width: 1000px;
+            height: 600px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Halos behind center image */
+        .exp-halo {
+            position: absolute;
+            border: 1px solid rgba(0,0,0,0.05);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+        }
+        .exp-halo-1 { width: 350px; height: 350px; }
+        .exp-halo-2 { width: 500px; height: 500px; }
+        .exp-halo-3 { width: 650px; height: 650px; }
+
+        .exp-center-image {
+            position: relative;
+            z-index: 5;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 10px solid #EAECEF;
+        }
+        .exp-center-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Floating Widgets in Diagram */
+        .widget-regular-checkup {
+            position: absolute;
+            top: 15%;
+            left: 45%;
+            transform: translateX(-50%);
+            background: var(--accent-blue);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            font-size: 13px;
+            z-index: 10;
+            animation: float 4s ease-in-out infinite;
+        }
+        .widget-regular-checkup i {
+            background: white;
+            color: var(--accent-blue);
+            padding: 6px;
+            border-radius: 50%;
+            font-size: 14px;
+        }
+
+        .widget-med-bag {
+            position: absolute;
+            top: 50%;
+            right: 25%;
+            background: white;
+            padding: 16px;
+            border-radius: 16px;
+            box-shadow: var(--shadow-card);
+            z-index: 10;
+            animation: float 5s ease-in-out infinite reverse;
+        }
+        .widget-med-bag i {
+            color: var(--accent-blue);
+            font-size: 24px;
+        }
+
+        .widget-total-patient {
+            position: absolute;
+            bottom: 5%;
+            left: 20%;
+            background: white;
+            padding: 24px;
+            border-radius: 16px;
+            box-shadow: var(--shadow-card);
+            z-index: 10;
+            text-align: left;
+            animation: float 6s ease-in-out infinite;
+        }
+        .widget-total-patient .title { font-size: 11px; color: var(--text-body); font-weight: 600; margin-bottom: 8px;}
+        .widget-total-patient .num { font-size: 24px; font-weight: 800; color: var(--text-heading); margin-bottom: 16px;}
+        .widget-total-patient svg { width: 150px; height: 30px; display: block;}
+
+        /* Decorative dots */
+        .decor-dot {
+            position: absolute;
+            background: var(--accent-blue);
+            border-radius: 50%;
+            z-index: 1;
+        }
+        .dd-1 { width: 12px; height: 12px; top: 20%; right: 15%; }
+        .dd-2 { width: 16px; height: 16px; bottom: 20%; right: 10%; }
+        .dd-3 { width: 10px; height: 10px; bottom: 30%; left: 15%; }
+        .dd-4 { width: 20px; height: 20px; border: 2px solid rgba(0,0,0,0.1); background: transparent; top: 30%; right: 20%; }
+        .dd-5 { width: 20px; height: 20px; border: 2px solid rgba(0,0,0,0.1); background: transparent; top: 50%; left: 10%; }
+
+        /* Timeline Items */
+        .timeline-item {
+            position: absolute;
+            z-index: 10;
+        }
+        .timeline-item h4 {
+            font-size: 18px;
+            color: var(--text-heading);
+            margin-bottom: 4px;
+        }
+        .timeline-item p {
+            font-size: 12px;
+            color: var(--text-body);
+            margin-bottom: 4px;
+        }
+        .timeline-item .date {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-heading);
+        }
+
+        /* Positions for Desktop */
+        .ti-left { text-align: left; }
+        .ti-right { text-align: right; }
+        
+        .ti-1 { top: 30%; left: 0%; }
+        .ti-2 { bottom: 30%; left: 0%; }
+        .ti-3 { top: 30%; right: 0%; }
+        .ti-4 { bottom: 30%; right: 0%; }
+
+        /* Section 5 - Contact */
+        .contact-section {
+            padding: 100px 0;
+            background: #B9BEC5; /* deeper grey from reference */
+            position: relative;
+            overflow: hidden;
+        }
+        .contact-header {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+            z-index: 2;
+        }
+        .contact-title {
+            font-size: 36px;
+            color: var(--text-heading);
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+        .contact-subtitle {
+            font-size: 14px;
+            color: var(--text-heading);
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-form h3, .contact-info h3 {
+            font-size: 22px;
+            color: var(--text-heading);
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+        
+        .contact-form label {
+            display: block;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-heading);
+            margin-bottom: 8px;
+        }
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 16px 20px;
+            border-radius: 30px;
+            border: 1px solid rgba(0,0,0,0.1);
+            background: rgba(255,255,255,0.4);
+            margin-bottom: 20px;
+            font-family: inherit;
+            font-size: 14px;
+            color: var(--text-heading);
+            outline: none;
+            transition: var(--transition);
+        }
+        .contact-form textarea {
+            border-radius: 20px;
+            resize: vertical;
+            min-height: 120px;
+        }
+        .contact-form input:focus, .contact-form textarea:focus {
+            background: rgba(255,255,255,0.7);
+            border-color: #003399;
+        }
+        .contact-form button {
+            background: #003399;
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .contact-form button:hover {
+            background: #002266;
+        }
+
+        .contact-info p.desc {
+            font-size: 13px;
+            color: var(--text-heading);
+            margin-bottom: 30px;
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .info-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 1px solid rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #003399;
+            font-size: 20px;
+            background: transparent;
+        }
+        .info-text h4 {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-heading);
+            margin-bottom: 4px;
+        }
+        .info-text p {
+            font-size: 12px;
+            color: var(--text-heading);
+        }
+
+        /* Footer */
+        .main-footer {
+            background: #003399; /* Deep blue from image */
+            color: white;
+            padding: 80px 0 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 20px;
+            font-weight: 800;
+            color: white;
+            text-decoration: none;
+            margin-bottom: 20px;
+        }
+        .footer-col p {
+            font-size: 13px;
+            line-height: 1.6;
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 12px;
+        }
+        .footer-col h4 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            color: white;
+        }
+        .footer-col ul {
+            list-style: none;
+        }
+        .footer-col ul li {
+            margin-bottom: 16px;
+        }
+        .footer-col ul li a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            font-size: 13px;
+            transition: var(--transition);
+        }
+        .footer-col ul li a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .footer-social {
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 30px;
+            position: relative;
+            z-index: 2;
+        }
+        .footer-social a {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 36px;
+            height: 36px;
+            background: #B9BEC5;
+            color: #003399;
+            border-radius: 50%;
+            margin: 0 8px;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        .footer-social a:hover {
+            transform: translateY(-3px);
+            background: white;
+        }
+
+        /* Decorative Background Dots */
+        .dot-blue-solid { background: #003399; border-radius: 50%; position: absolute; z-index: 1; }
+        .dot-blue-outline { border: 2px solid rgba(0,51,153,0.1); border-radius: 50%; position: absolute; z-index: 1; }
+        .dot-white-solid { background: #B9BEC5; border-radius: 50%; position: absolute; z-index: 1; }
+        .dot-white-outline { border: 2px solid rgba(255,255,255,0.2); border-radius: 50%; position: absolute; z-index: 1; }
+        
+        .cd-1 { width: 16px; height: 16px; top: 10%; left: 30%; }
+        .cd-2 { width: 24px; height: 24px; right: 5%; top: 30%; }
+        .cd-3 { width: 30px; height: 30px; top: 40%; left: 3%; }
+        
+        .fd-1 { width: 16px; height: 16px; left: 5%; bottom: 20%; }
+        .fd-2 { width: 16px; height: 16px; right: 25%; top: 15%; }
+        .fd-3 { width: 20px; height: 20px; right: 10%; bottom: 10%; }
+        .fd-4 { width: 24px; height: 24px; left: 35%; top: 40%; }
+
+        /* Animations */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .fade-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-content, .about-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .hero-text {
+                max-width: 100%;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .hero-text h1 .line-2 { justify-content: center; }
+
+            .hero-image-wrapper, .about-image-col {
+                width: 100%;
+                margin-top: 60px;
+            }
+
+            .widget-patients { left: 5%; }
+            .widget-calendar { right: 5%; }
+            
+            .about-text-col {
+                padding-left: 0;
+                text-align: center;
+                margin-top: 40px;
+            }
+            .widget-reviews { right: 5%; }
+            .widget-exp { left: 10%; bottom: 0; }
+            .services-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+            .contact-grid { grid-template-columns: 1fr; gap: 40px; padding: 0 20px; }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); gap: 40px; padding: 0 20px; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero-text h1 { font-size: 36px; }
+            .hero-text h1 .line-2 { font-size: 44px; }
+            .widget { transform: scale(0.85); }
+            .about-image-wrapper { width: 320px; height: 320px; }
+            .about-image-wrapper::before { width: 300px; height: 300px; }
+            .widget-exp { transform: scale(0.8); left: 0; }
+            .widget-reviews { right: 0; top: 20px; }
+            .services-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            
+            .experience-diagram {
+                height: auto;
+                flex-direction: column;
+                gap: 40px;
+                padding-bottom: 40px;
+            }
+            .exp-halo { display: none; }
+            .exp-center-image { margin-bottom: 20px; }
+            .timeline-item {
+                position: relative;
+                top: auto !important;
+                left: auto !important;
+                right: auto !important;
+                bottom: auto !important;
+                text-align: center;
+                margin-bottom: 20px;
+                width: 100%;
+            }
+            .widget-total-patient, .widget-med-bag, .widget-regular-checkup, .decor-dot {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Section 1 - Hero -->
+        <nav class="fade-up">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-stethoscope"></i>
+                Dr. Vipul Vaghela
+            </a>
+            <div class="nav-links">
+                <a href="#">Home</a>
+                <a href="#">About Us</a>
+                <a href="#">Services</a>
+            </div>
+            <a href="#" class="btn btn-outline">Contact Us</a>
+        </nav>
+
+        <section class="hero">
+            <!-- Social Sidebar -->
+            <div class="social-sidebar fade-up">
+                <div class="social-line top-line"></div>
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+                <div class="social-line bottom-line"></div>
+            </div>
+
+            <!-- Background Decorative Elements -->
+            <div class="decor triangle t1"><i class="fa-solid fa-play"></i></div>
+            <div class="decor triangle t2"><i class="fa-solid fa-play"></i></div>
+            <div class="decor plus p1"><i class="fa-solid fa-plus"></i></div>
+            <div class="decor plus p2"><i class="fa-solid fa-plus"></i></div>
+
+            <div class="hero-content">
+                <div class="hero-text fade-up">
+                    <div class="hero-kicker">CREATING A BETTER TOMORROW</div>
+                    <h1>
+                        <span class="line-1" style="font-size: 28px; font-weight: 600; color: var(--accent-blue); text-transform: uppercase; letter-spacing: 1px;">Senior Cardiothoracic Surgeon</span>
+                        <span class="line-2">Dr. Vipul Vaghela</span>
+                    </h1>
+                    <p>With over 24 years of experience and 21,000+ successful surgeries, Dr. Vaghela specializes in beating heart bypass, minimally invasive procedures, and TAVI. He combines precision with compassion to ensure the highest quality of patient care.</p>
+                    <div class="btn-group">
+                        <a href="#" class="btn btn-solid">Discover More &rarr;</a>
+                        <a href="#" class="btn btn-outline-round">Contact Us &rarr;</a>
+                    </div>
+                </div>
+
+                <div class="hero-image-wrapper fade-up">
+                    <div class="hero-backdrop-circle"></div>
+                    
+                    <!-- Doctor Image Placeholder -->
+                    <img id="doctor-img-1" src="assets/vipul image.png" alt="Dr. Vipul Vaghela">
+
+
+                    <!-- Floating Widget: Chart -->
+                    <div class="widget widget-chart">
+                        <div class="title">Successful Surgeries</div>
+                        <div class="views"><span class="counter" data-target="21000">0</span>+</div>
+                    </div>
+
+                    <!-- Floating Widget: Syringe Icon -->
+                    <div class="widget-icon-small" style="top: 20%; left: -5%;">
+                        <i class="fa-solid fa-syringe" style="color: #E57373; font-size: 20px;"></i>
+                    </div>
+                    
+                    <!-- Floating Widget: Heart Icon -->
+                    <div class="widget-icon-small" style="bottom: 15%; right: 5%; animation-delay: 2s;">
+                        <i class="fa-solid fa-heart-pulse" style="color: var(--accent-blue); font-size: 20px;"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Section 2 - About -->
+    <section class="about-section">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-image-col fade-up">
+                    <div class="about-halo"></div>
+                    
+                    <!-- Floating Widget: Heart -->
+                    <div class="widget widget-heart">
+                        <i class="fa-solid fa-heart-pulse"></i>
+                    </div>
+
+                    <div class="about-image-wrapper">
+                        <!-- Doctor Image Placeholder -->
+                        <img id="doctor-img-2" src="assets/vipul image.png" alt="Dr. Vipul Vaghela">
+                    </div>
+
+                    <!-- Floating Widget: Experience -->
+                    <div class="widget-exp">
+                        <div class="num"><span class="counter" data-target="23">0</span>+</div>
+                        <div class="text">Years of<br>Experience</div>
+                    </div>
+
+                    <!-- Floating Widget: Reviews -->
+                    <div class="widget widget-reviews">
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <div class="reviews-title">Trusted by patient</div>
+                        <div class="avatar-group">
+                            <div class="avatar a1"></div>
+                            <div class="avatar a2"></div>
+                            <div class="avatar a3"></div>
+                            <div class="avatar a4"></div>
+                            <span class="badge">+3k</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-text-col fade-up">
+                    <h2 style="margin-bottom: 24px;">Dr. Vipul Vaghela</h2>
+                    <p>As a Senior Consultant Cardiothoracic Surgeon at Bankers Heart Institute in Vadodara, I have dedicated my 24-year career to advancing the field of cardiac surgery. With over <strong>21,000 successful heart surgeries</strong> to my name, I specialize in complex procedures including beating heart bypass, pediatric cardiac procedures, minimally invasive surgery, and TAVI.</p>
+                    <p>My core philosophy centers on combining absolute surgical precision with deep compassion, ensuring the highest quality of care for patients and their families. I believe in treating not just the condition, but providing holistic support throughout the patient's entire healing journey.</p>
+                    <p>Beyond the operating room, I am deeply passionate about medical education and innovation. As a faculty member at the Medical College in Vadodara, I mentor the next generation of doctors, emphasizing both technical excellence and human values. I also actively drive digital healthcare innovation as the co-founder of DOCONDIGITAL.</p>
+                    <a href="#" class="btn btn-solid">Book An Appointment</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3 - Services -->
+    <section class="services-section">
+        <div class="container">
+            <div class="services-header fade-up">
+                <div class="services-kicker">SPECIALIZED CARE</div>
+                <h2 class="services-title">Our Core Medical Services</h2>
+            </div>
+            
+            <div class="services-grid">
+                <!-- Card 1 -->
+                <a href="#" class="service-card sc-1 fade-up">
+                    <i class="fa-solid fa-heart-pulse service-icon"></i>
+                    <h3>Beating Heart Bypass</h3>
+                    <p>Advanced bypass procedures performed while the heart is still beating, reducing recovery time and improving outcomes.</p>
+                    <div class="service-read-more">Read More &rarr;</div>
+                </a>
+
+                <!-- Card 2 -->
+                <a href="#" class="service-card sc-2 fade-up" style="animation-delay: 0.1s;">
+                    <i class="fa-solid fa-bandage service-icon"></i>
+                    <h3>Minimally Invasive</h3>
+                    <p>State-of-the-art surgical techniques using small incisions for less pain, minimal scarring, and faster healing.</p>
+                    <div class="service-read-more">Read More &rarr;</div>
+                </a>
+
+                <!-- Card 3 -->
+                <a href="#" class="service-card sc-3 fade-up" style="animation-delay: 0.2s;">
+                    <i class="fa-solid fa-child service-icon"></i>
+                    <h3>Pediatric Cardiac</h3>
+                    <p>Specialized, compassionate surgical care tailored for infants and children with congenital heart conditions.</p>
+                    <div class="service-read-more">Read More &rarr;</div>
+                </a>
+
+                <!-- Card 4 -->
+                <a href="#" class="service-card sc-4 fade-up" style="animation-delay: 0.3s;">
+                    <i class="fa-solid fa-disease service-icon"></i>
+                    <h3>Endovascular</h3>
+                    <p>Innovative, less invasive treatments for aortic disease using catheter-based technologies rather than open surgery.</p>
+                    <div class="service-read-more">Read More &rarr;</div>
+                </a>
+
+                <!-- Card 5 -->
+                <a href="#" class="service-card sc-5 fade-up" style="animation-delay: 0.4s;">
+                    <i class="fa-solid fa-heart service-icon"></i>
+                    <h3>TAVI Procedure</h3>
+                    <p>Transcatheter Aortic Valve Implantation: replacing diseased aortic valves without open heart surgery.</p>
+                    <div class="service-read-more">Read More &rarr;</div>
+                </a>
+
+                <!-- Card 6 -->
+                <a href="#" class="service-card sc-6 fade-up" style="animation-delay: 0.5s;">
+                    <i class="fa-solid fa-stethoscope service-icon"></i>
+                    <h3>Adult Procedures</h3>
+                    <p>Comprehensive adult cardiac surgeries covering everything from complex valve repairs to complete replacements.</p>
+                    <div class="service-read-more">Read More &rarr;</div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4 - Experience -->
+    <section class="experience-section">
+        <div class="container fade-up">
+            <div class="experience-header">
+                <h2 class="experience-title">Skill & Experience</h2>
+                <p class="experience-subtitle">We believe in a holistic approach to healthcare that emphasizes the interconnectedness of the body's systems.</p>
+            </div>
+            
+            <div class="experience-diagram">
+                <!-- Halos -->
+                <div class="exp-halo exp-halo-1"></div>
+                <div class="exp-halo exp-halo-2"></div>
+                <div class="exp-halo exp-halo-3"></div>
+
+                <!-- Center Image -->
+                <div class="exp-center-image">
+                    <img src="assets/vipul image.png" alt="Dr. Vipul">
+                </div>
+
+                <!-- Decorative Dots -->
+                <div class="decor-dot dd-1"></div>
+                <div class="decor-dot dd-2"></div>
+                <div class="decor-dot dd-3"></div>
+                <div class="decor-dot dd-4"></div>
+                <div class="decor-dot dd-5"></div>
+
+                <!-- Floating Widgets -->
+                <div class="widget-regular-checkup">
+                    <i class="fa-solid fa-check"></i>
+                    Regular Checkup
+                </div>
+                <div class="widget-med-bag">
+                    <i class="fa-solid fa-briefcase-medical"></i>
+                </div>
+                <div class="widget-total-patient">
+                    <div class="title">Total Patient</div>
+                    <div class="num"><span class="counter" data-target="21000">0</span>+</div>
+                    <svg viewBox="0 0 150 30" preserveAspectRatio="none">
+                        <path d="M0,20 Q15,0 30,20 T60,20 T90,20 T120,20 T150,20" fill="none" stroke="var(--accent-blue)" stroke-width="2" />
+                        <circle cx="90" cy="20" r="4" fill="var(--accent-blue)" />
+                    </svg>
+                </div>
+
+                <!-- Timeline Items -->
+                <!-- Top Left -->
+                <div class="timeline-item ti-left ti-1">
+                    <h4>Chief Cardiothoracic Surgeon</h4>
+                    <p>Bankers Heart Institute, Vadodara</p>
+                    <div class="date">2006 - Present</div>
+                </div>
+
+                <!-- Bottom Left -->
+                <div class="timeline-item ti-left ti-2">
+                    <h4>Honorary Professor</h4>
+                    <p>Baroda Medical College, Vadodara</p>
+                    <div class="date">2006 - Present</div>
+                </div>
+
+                <!-- Top Right -->
+                <div class="timeline-item ti-right ti-3">
+                    <h4>Senior Consultant Surgeon</h4>
+                    <p>Adult & Pediatric Cardiac Surgery</p>
+                    <div class="date">2006 - Present</div>
+                </div>
+
+                <!-- Bottom Right -->
+                <div class="timeline-item ti-right ti-4">
+                    <h4>Co-Founder</h4>
+                    <p>DOCONDIGITAL</p>
+                    <div class="date">Present</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5 - Contact Us -->
+    <section class="contact-section">
+        <div class="dot-blue-solid cd-1"></div>
+        <div class="dot-blue-solid cd-2"></div>
+        <div class="dot-blue-outline cd-3"></div>
+        
+        <div class="container fade-up">
+            <div class="contact-header">
+                <h2 class="contact-title">Contact Us</h2>
+                <p class="contact-subtitle">Feel free to contact us if you have any problem!</p>
+            </div>
+            
+            <div class="contact-grid">
+                <div class="contact-form">
+                    <h3>Drop us message</h3>
+                    <form>
+                        <label>Name</label>
+                        <input type="text" placeholder="Full name">
+                        
+                        <label>Email</label>
+                        <input type="email" placeholder="Email Address">
+                        
+                        <label>Message</label>
+                        <textarea placeholder="Message here"></textarea>
+                        
+                        <button type="button">Send Message</button>
+                    </form>
+                </div>
+                
+                <div class="contact-info">
+                    <h3>Contact information</h3>
+                    <p class="desc">Reach out to schedule a consultation with our experienced cardiothoracic team.</p>
+                    
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fa-regular fa-envelope"></i></div>
+                        <div class="info-text">
+                            <h4>Email Address</h4>
+                            <p>contact@drvaghela.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fa-solid fa-phone-volume"></i></div>
+                        <div class="info-text">
+                            <h4>Phone Number</h4>
+                            <p>+91 (123) 456-7890</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+                        <div class="info-text">
+                            <h4>Location</h4>
+                            <p>Bankers Heart Institute, Vadodara, Gujarat, India</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="dot-white-solid fd-1"></div>
+        <div class="dot-white-solid fd-2"></div>
+        <div class="dot-white-outline fd-3"></div>
+        <div class="dot-white-outline fd-4"></div>
+
+        <div class="container fade-up">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="#" class="footer-logo">
+                        <i class="fa-solid fa-stethoscope"></i>
+                        Dr. Vipul Vaghela
+                    </a>
+                    <p>Contact us today to schedule a consultation with our experienced cardiothoracic surgeon. Your journey to heart health starts here.</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Menu</h4>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">About us</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#">Beating Heart Bypass</a></li>
+                        <li><a href="#">Minimally Invasive</a></li>
+                        <li><a href="#">Pediatric Cardiac</a></li>
+                        <li><a href="#">TAVI Procedure</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Further Information</h4>
+                    <ul>
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Support</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-social">
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS for Scroll Animations -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    } else {
+                        entry.target.classList.remove('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+            const counters = document.querySelectorAll('.counter');
+            const countObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const counter = entry.target;
+                        const target = +counter.getAttribute('data-target');
+                        const speed = 40; // Total steps
+                        const inc = target / speed;
+                        let count = 0;
+
+                        const updateCount = () => {
+                            count += inc;
+                            if (count < target) {
+                                counter.innerText = Math.ceil(count);
+                                setTimeout(updateCount, 30);
+                            } else {
+                                counter.innerText = target;
+                            }
+                        };
+                        updateCount();
+                        countObserver.unobserve(counter);
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            counters.forEach(counter => countObserver.observe(counter));
+        });
+    </script>
+</body>
+</html>
